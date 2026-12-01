@@ -58,34 +58,29 @@
 <div class="wrap">
   <header>
     <div class="k">استشارات تشغيل شركات التطوير العقاري</div>
-    <h1>استمارة تعارف</h1>
-    <p>دقيقتين بس. احكيلي عن شركتك والمشكلة اللي عايز تحلها، وهتواصل معاك خلال يوم عمل.</p>
+    <h1>استمارة تعارف (٣ أسئلة)</h1>
+    <p>٣ أسئلة بس، وهرد عليك بنفسي خلال ٢٤ ساعة.</p>
   </header>
 
   <form id="form" class="card" novalidate autocomplete="on">
     <div class="hp" aria-hidden="true"><label>اترك هذا الحقل فارغًا<input type="text" name="usercodeid" tabindex="-1" autocomplete="off"></label></div>
     <input type="hidden" name="utm" id="utm">
 
-    <h2>بياناتك</h2>
+    <h2>١) شركتك</h2>
     <div class="grid2">
-      <div class="field" data-req><label class="l">الاسم <b>*</b></label><input type="text" name="name" autocomplete="name"><div class="err">مطلوب</div></div>
-      <div class="field"><label class="l">المسمى الوظيفي</label><input type="text" name="title" autocomplete="organization-title"></div>
       <div class="field" data-req><label class="l">اسم الشركة <b>*</b></label><input type="text" name="company" autocomplete="organization"><div class="err">مطلوب</div></div>
-      <div class="field" data-req data-phone><label class="l">الموبايل / واتساب <b>*</b></label><input type="tel" name="mobile" dir="ltr" style="text-align:right" autocomplete="tel"><div class="err">رقم غير صحيح</div></div>
-      <div class="field" data-email><label class="l">البريد الإلكتروني</label><input type="email" name="email" dir="ltr" style="text-align:right" autocomplete="email"><div class="err">بريد إلكتروني غير صحيح</div></div>
       <div class="field"><label class="l">عدد المشروعات الحالية</label>
         <select name="projects"><option value="">اختر</option><option>مشروع واحد</option><option>2 – 3 مشروعات</option><option>4 – 6 مشروعات</option><option>أكثر من 6</option></select></div>
     </div>
 
-    <h2>مهتم بإيه؟ <span style="color:var(--stone);font-weight:600;font-size:13px">(اختر واحد أو أكثر)</span></h2>
-    <div class="field" data-reqgroup="interest"><div class="chips" data-group="interest" data-type="checkbox" data-opts="تشخيص التشغيل|أتمتة إجراء (QR · حجز · عقد · سداد)|نظام متكامل (Master Data)|كورس Operation Manager|مش متأكد – عايز أتكلم الأول"></div><div class="err">اختر اختيار واحد على الأقل</div></div>
+    <h2>٢) أكتر حاجة بتتعبك في التشغيل دلوقتي؟ <span style="color:var(--stone);font-weight:600;font-size:13px">(اختر واحد أو أكثر)</span></h2>
+    <div class="field" data-reqgroup="pain"><div class="chips" data-group="pain" data-type="checkbox" data-opts="أرقام مختلفة بين المبيعات والمالية|استثناءات في العقود|تقرير مجلس الإدارة يدوي|تحصيل متأخر|بيانات العملاء على ورق وواتساب|تأخير في التسليم|أخرى"></div><div class="err">اختر اختيار واحد على الأقل</div></div>
 
-    <h2>أكتر حاجة بتتعبك في التشغيل دلوقتي؟</h2>
-    <div class="chips" data-group="pain" data-type="checkbox" data-opts="أرقام مختلفة بين المبيعات والمالية|استثناءات في العقود|تقرير مجلس الإدارة يدوي|تحصيل متأخر|بيانات العملاء على ورق وواتساب|تأخير في التسليم|أخرى"></div>
-    <div class="field" style="margin-top:12px"><label class="l">تفاصيل إضافية (اختياري)</label><textarea name="notes" placeholder="مثلاً: عندنا 3 مشروعات والتقارير بتاخد أسبوع كل شهر…"></textarea></div>
-
-    <h2>تحب نتواصل إزاي؟</h2>
-    <div class="chips" data-group="contact" data-type="radio" data-opts="واتساب|مكالمة|إيميل"></div>
+    <h2>٣) أرد عليك على إيه؟</h2>
+    <div class="grid2">
+      <div class="field" data-req><label class="l">الاسم <b>*</b></label><input type="text" name="name" autocomplete="name"><div class="err">مطلوب</div></div>
+      <div class="field" data-req data-phone><label class="l">الموبايل / واتساب <b>*</b></label><input type="tel" name="mobile" dir="ltr" style="text-align:right" autocomplete="tel"><div class="err">رقم غير صحيح</div></div>
+    </div>
 
     <div class="actions"><button type="submit" class="btn">إرسال</button></div>
   </form>
@@ -134,9 +129,7 @@ function validate(){
   form.querySelectorAll('[data-req]').forEach(f=>{ const bad=!f.querySelector('input').value.trim(); f.classList.toggle('invalid',bad); if(bad) ok=false; });
   const ph=form.querySelector('[data-phone]'), pv=ph.querySelector('input').value.replace(/[\s\-+()]/g,'');
   if(pv && !/^\d{8,15}$/.test(pv)){ ph.classList.add('invalid'); ok=false; }
-  const em=form.querySelector('[data-email]'), v=em.querySelector('input').value.trim();
-  const badEm = v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); em.classList.toggle('invalid',!!badEm); if(badEm) ok=false;
-  const ig=form.querySelector('[data-reqgroup]'), noI=!checked('interest').length; ig.classList.toggle('invalid',noI); if(noI) ok=false;
+  const ig=form.querySelector('[data-reqgroup]'), noI=!checked('pain').length; ig.classList.toggle('invalid',noI); if(noI) ok=false;
   return ok;
 }
 form.addEventListener('input',e=>{ const f=e.target.closest('.field'); if(f) f.classList.remove('invalid'); });
@@ -146,10 +139,10 @@ function collect(){
   const d=new Date();
   const rows=[
     ['التاريخ', d.toLocaleDateString('en-GB')+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})],
-    ['الاسم', val('name')], ['المسمى الوظيفي', val('title')], ['الشركة', val('company')],
-    ['الموبايل', val('mobile')], ['الإيميل', val('email')], ['عدد المشروعات', val('projects')],
-    ['مهتم بـ', checked('interest').join('، ')], ['التحديات', checked('pain').join('، ')],
-    ['تفاصيل', val('notes')], ['طريقة التواصل', checked('contact').join('')]];
+    ['الاسم', val('name')], ['المسمى الوظيفي', ''], ['الشركة', val('company')],
+    ['الموبايل', val('mobile')], ['الإيميل', ''], ['عدد المشروعات', val('projects')],
+    ['مهتم بـ', ''], ['التحديات', checked('pain').join('، ')],
+    ['تفاصيل', ''], ['طريقة التواصل', 'واتساب']];
   if(val('utm')) rows.push(['المصدر', val('utm')]);
   return rows;
 }
