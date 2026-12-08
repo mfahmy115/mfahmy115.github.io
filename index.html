@@ -342,7 +342,7 @@ section{padding:110px 24px}
 .ripple:nth-child(3){animation-delay:2.4s;border-color:var(--sand)}
 @keyframes ripple{0%{transform:scale(1);opacity:.85}100%{transform:scale(2.5);opacity:0}}
 .loader-mark{width:clamp(110px,22vw,160px);height:auto;animation:loaderPop .9s cubic-bezier(.2,.9,.3,1.3) both}
-.logo-mark{width:34px;height:34px;flex:none}
+.logo-mark{width:46px;height:46px;flex:none;margin-top:4px}
 .big-avatar{position:relative;width:200px;height:200px;border-radius:50%;overflow:hidden;animation:avatarPulse 3.2s ease-in-out infinite}
 .badge-svg{width:100%;height:100%;display:block}
 @keyframes avatarPulse{0%,100%{transform:scale(1);box-shadow:0 0 40px rgba(201,169,97,.25)}50%{transform:scale(1.04);box-shadow:0 0 70px rgba(201,169,97,.4)}}
@@ -411,7 +411,7 @@ footer{padding:40px 24px calc(40px + env(safe-area-inset-bottom,0px));border-top
 </g></symbol></svg>
 
 <div id="loader" aria-hidden="true">
-  <svg class="loader-mark" viewBox="95 110 400 400" aria-hidden="true"><use href="#mf"/></svg>
+  <svg class="loader-mark" viewBox="0 0 400 400" aria-hidden="true"><use href="#mf" width="400" height="400"/></svg>
   <div class="loader-bar"><span></span></div>
   <div class="loader-caption">Loading portfolio</div>
 </div>
@@ -425,7 +425,7 @@ footer{padding:40px 24px calc(40px + env(safe-area-inset-bottom,0px));border-top
 
 <nav id="nav">
   <div class="nav-inner">
-    <a href="#hero" class="logo"><svg class="logo-mark" viewBox="95 110 400 400" aria-hidden="true"><use href="#mf"/></svg>Mohamed Fahmy</a>
+    <a href="#hero" class="logo"><svg class="logo-mark" viewBox="0 0 400 400" aria-hidden="true"><use href="#mf" width="400" height="400"/></svg>Mohamed Fahmy</a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
     <ul class="nav-links" id="navLinks">
       <li><a href="#skills">Skills</a></li>
