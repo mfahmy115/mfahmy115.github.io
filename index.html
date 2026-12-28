@@ -270,6 +270,7 @@ section{padding:110px 24px}
 .job.open .more{display:grid}
 .toggle{background:none;border:0;color:var(--teal);font-family:var(--body);font-size:.9rem;font-weight:600;margin:-6px 0 16px;padding:4px 0}
 .toggle:hover{text-decoration:underline}
+.job-intro{margin-bottom:9px}
 .badges{display:flex;flex-wrap:wrap;gap:8px}
 .badge{font-size:.78rem;padding:5px 12px;border-radius:30px;background:color-mix(in srgb,var(--dot,var(--gold)) 14%,transparent);border:1px solid color-mix(in srgb,var(--dot,var(--gold)) 40%,transparent);color:#fff}
 
@@ -699,6 +700,14 @@ footer{padding:40px 24px calc(40px + env(safe-area-inset-bottom,0px));border-top
       'Prepared monthly, quarterly and annual sales forecasts, budgets and selling methods; analyzed sales ratios and performance.',
       'Researched new customers and market opportunities; aligned with marketing and product teams on brand and new launches.'],
      badges:['Security','Human Resources','IT','Sales Leadership','Strategy','Forecasting']},
+    {t:'Independent Consultant | Real Estate & Organizational Development', c:'Freelance', d:'Apr 2024 – May 2025', l:'Cairo, Egypt', col:'--gold', showAll:true,
+     intro:'Independent consulting in real estate and organizational development, alongside doctoral (DBA) studies:',
+     items:['Organizational structures and job descriptions',
+      'Sales and operations procedures and workflows',
+      'Pricing, payment plans and feasibility studies',
+      'Management reports and performance dashboards',
+      'Commission and performance evaluation systems'],
+     badges:[]},
     {t:'Operation Manager', c:'Madinet Masr for Housing & Development', d:'Jul 2022 – Apr 2024', l:'Cairo, Egypt', col:'--sand',
      items:['Managed the company\'s "Old City" assets, reviewing approximately 28 projects with a full inventory of stock.',
       'Inventoried residential, administrative and commercial units, garages and markets in the original city.',
@@ -778,11 +787,12 @@ footer{padding:40px 24px calc(40px + env(safe-area-inset-bottom,0px));border-top
   $('#marquee').innerHTML = `<div class="marquee-group">${group}</div><div class="marquee-group" aria-hidden="true">${group}</div>`;
 
   $('#timeline').innerHTML = jobs.map((j,i)=>{
-    const first = j.items.slice(0,3), rest = j.items.slice(3);
+    const shown = j.showAll ? j.items.length : 3, first = j.items.slice(0,shown), rest = j.items.slice(shown);
     return `<article class="job reveal ${i%2?'right':'left'}" style="--dot:var(${j.col})">
       <div class="job-card">
         <div class="job-head"><h3>${esc(j.t)}</h3><span class="job-date">${j.d}</span></div>
         <div class="job-meta"><b>${esc(j.c)}</b> &nbsp;|&nbsp; ${esc(j.l)}</div>
+        ${j.intro?`<p class="job-intro">${esc(j.intro)}</p>`:''}
         <ul>${first.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
         ${rest.length?`<ul class="more">${rest.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="toggle" aria-expanded="false">Show ${rest.length} more responsibilities</button>`:''}
         <div class="badges">${j.badges.map(b=>`<span class="badge">${esc(b)}</span>`).join('')}</div>
