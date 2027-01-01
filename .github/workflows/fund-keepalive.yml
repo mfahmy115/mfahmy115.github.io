@@ -1,0 +1,18 @@
+name: Supabase keep-alive (Fund)
+
+on:
+  schedule:
+    - cron: "43 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Ping Supabase so the free project is not paused (reads no data)
+        run: |
+          curl -sS --fail -o /dev/null -w "HTTP %{http_code}\n" \
+            -X POST "https://uohgwcohuzvmqwljsxjq.supabase.co/rest/v1/rpc/fund_ping" \
+            -H "apikey: sb_publishable_URvzJHCUQIubKX5mEfetaw_XrFk8E_h" \
+            -H "Content-Type: application/json" -d '{}'
