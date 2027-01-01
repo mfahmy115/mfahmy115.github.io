@@ -1,0 +1,26 @@
+{
+ "id": "./",
+ "name": "صندوقنا: نسخة تجريبية",
+ "short_name": "صندوقنا",
+ "description": "حسابات اتحاد الملاك من موبايلك",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0b5a66",
+ "theme_color": "#083c46",
+ "icons": [
+  {
+   "src": "icon.png?v=2",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable.png?v=2",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
